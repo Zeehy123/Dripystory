@@ -42,7 +42,10 @@ export default function AuthPage({ mode }) {
     <main className="auth">
       <section className="hero">
         <div className="orb" />
-        <div className="brand">✒️ Dripystory</div>
+        <div className="brand">
+          <img src="/dripystory.svg" alt="" />
+          DripyStory
+        </div>
         <h1>
           Where your stories <em>come alive.</em>
         </h1>

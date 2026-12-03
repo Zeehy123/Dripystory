@@ -55,7 +55,10 @@ export default function Shelf() {
   return (
     <div className="shelf">
       <header className="topbar">
-        <div className="brand">✒️ Dripystory</div>
+        <div className="brand">
+          <img src="/dripystory.svg" alt="" />
+          DripyStory
+        </div>
         <div className="topbar-right">
           <span className="muted">{user.username}</span>
           <button className="btn" onClick={logout}>
