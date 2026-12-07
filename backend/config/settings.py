@@ -166,5 +166,5 @@ REST_FRAMEWORK={
 
 AI_PROVIDER = os.getenv('AI_PROVIDER', 'mock')
 GEMINI_API_KEY = os.getenv('GEMINI_API_KEY', '')
-GEMINI_MODEL = os.getenv('GEMINI_MODEL', 'gemini-2.5-flash')
+GEMINI_MODEL = os.getenv('GEMINI_MODEL', 'gemini-3.5-flash-lite')
 CLAUDE_MODEL = os.getenv('CLAUDE_MODEL', 'claude-haiku-5-5')

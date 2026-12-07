@@ -1,3 +1,4 @@
+import logging
 from rest_framework import viewsets
 from .models import Story
 from .serializers import StorySerializer
@@ -5,6 +6,8 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
 from . import ai
+
+logger = logging.getLogger(__name__)
 
 
 class MuseView(APIView):
@@ -28,7 +31,11 @@ class MuseView(APIView):
                 str(request.data.get('context', '')),
                 exclude_titles,
             )
+        except ai.AIConfigurationError as exc:
+            logger.error('Muse configuration error (mode=%s): %s', mode, exc)
+            return Response({'detail': str(exc)}, status=503)
         except Exception:
+            logger.exception('Muse idea generation failed (mode=%s)', mode)
             return Response({'detail': 'The muse is resting. Try again in a moment.'}, status=502)
         return Response({'mode': mode, 'ideas': ideas})
 class StoryViewSet(viewsets.ModelViewSet):

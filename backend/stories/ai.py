@@ -4,11 +4,25 @@ from django.conf import settings
 
 IDEA_COUNT = 5
 
+
+class AIConfigurationError(Exception):
+    pass
+
+
 MODES = {
-    'premise': f'Give {IDEA_COUNT} original story premises',
-    'characters': f'Give {IDEA_COUNT} memorable characters (name, defining trait, a secret)',
+    'premise': (
+        f'Give {IDEA_COUNT} possible plot directions that grow from the existing story. '
+        'If no story has been written yet, give original story premises.'
+    ),
+    'characters': (
+        f'Give {IDEA_COUNT} memorable characters (name, defining trait, a secret) '
+        'who could naturally enter the existing story and affect its current plot.'
+    ),
     'twist': f'Give {IDEA_COUNT} surprising plot twists that fit the story so far',
-    'continue': f'Write {IDEA_COUNT} different ways to continue the story from where it stops (2-3 sentences each)',
+    'continue': (
+        f'Write {IDEA_COUNT} different 2-3 sentence continuations starting directly '
+        'from the story’s final moment. Preserve its point of view, tense, and voice.'
+    ),
 }
 
 MOCK = {
@@ -78,11 +92,17 @@ def build_prompt(mode, genre, context, exclude_titles=()):
             'Do not repeat these previously shown idea titles: '
             f'{json.dumps(list(exclude_titles))}.\n'
         )
+    story_context = context[-6000:].strip()
     return (
-        f"You are a creative writing muse for fiction writers. {MODES[mode]}.\n"
-        f"Genre: {genre or 'any'}.\n"
+        'You are a continuity-aware creative writing partner. Use the story context '
+        'as the source of truth. Ground every idea in specific details from the '
+        'characters, setting, relationships, conflict, or events already present. '
+        'Do not switch to an unrelated story, genre, or cast, and do not contradict '
+        'established details. New elements must grow naturally from what is on the page.\n'
+        f'Task: {MODES[mode]}\n'
+        f'Genre: {genre or "follow the story’s established genre"}.\n'
         f"{exclusions}"
-        f"Story so far (may be empty):\n{context[-3000:]}\n\n"
+        f"Story so far (may be empty):\n{story_context}\n\n"
         f'Reply with ONLY a JSON array of {IDEA_COUNT} objects, each '
         '{"title": "...", "body": "..."}. No markdown.'
     )
@@ -98,6 +118,10 @@ def parse(text):
 
 
 def _gemini(prompt):
+    if not settings.GEMINI_API_KEY:
+        raise AIConfigurationError(
+            'Gemini API key is missing. Set GEMINI_API_KEY in backend/.env and restart the backend.'
+        )
     from google import genai
     client = genai.Client(api_key=settings.GEMINI_API_KEY)
     return client.models.generate_content(model=settings.GEMINI_MODEL, contents=prompt).text

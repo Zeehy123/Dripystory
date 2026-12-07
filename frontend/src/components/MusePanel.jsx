@@ -37,7 +37,7 @@ export default function MusePanel({ genre, content, onInsert }) {
       const d = await api.muse({
         mode: m,
         genre,
-        context: content.slice(-3000),
+        context: content.slice(-6000),
         exclude_titles: seenTitles,
       });
       setResults((r) => ({ ...r, [m]: d.ideas }));
