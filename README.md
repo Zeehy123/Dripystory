@@ -24,10 +24,11 @@ Most writing tools feel like office software. StoryForge is built to feel like a
 
 | Login | Writing room | The Muse |
 |---|---|---|
-| ![Login]<img width="1206" height="528" alt="image" src="https://github.com/user-attachments/assets/3ce10820-ab5f-45de-885a-0d455b4bce0f" />
+|<img width="1206" height="528" alt="image" src="https://github.com/user-attachments/assets/3ce10820-ab5f-45de-885a-0d455b4bce0f" />
 
- | ![Editor]<img width="424" height="314" alt="image" src="https://github.com/user-attachments/assets/da0c5ba1-3de2-473f-b72e-5b2bad442417" />
- | ![Muse]![Uploading image.png…]()
+ | <img width="1162" height="536" alt="image" src="https://github.com/user-attachments/assets/193f6392-8e5a-431d-b777-3b7247d1117e" />
+
+ | <img width="424" height="314" alt="image" src="https://github.com/user-attachments/assets/da0c5ba1-3de2-473f-b72e-5b2bad442417" />
  |
 
 ## Tech stack
