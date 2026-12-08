@@ -2,9 +2,10 @@
 
 > A midnight writing room for storytellers, with an AI muse for when the page goes blank.
 
-**[🔗 Live demo](https://YOUR-FRONTEND-URL.onrender.com)** · *The first load may take up to a minute while the free server wakes up.*
+**[🔗 Live demo](https://dripystory-y2zc.onrender.com/))** · *The first load may take up to a minute while the free server wakes up.*
 
-![StoryForge shelf](docs/shelf.png)
+![StoryForge shelf]<img width="1285" height="605" alt="image" src="https://github.com/user-attachments/assets/729c6532-8b81-42f9-8d03-a451a2caab0b" />
+
 
 ## Why I built it
 
@@ -23,7 +24,11 @@ Most writing tools feel like office software. StoryForge is built to feel like a
 
 | Login | Writing room | The Muse |
 |---|---|---|
-| ![Login](docs/login.png) | ![Editor](docs/editor.png) | ![Muse](docs/muse.png) |
+| ![Login]<img width="1206" height="528" alt="image" src="https://github.com/user-attachments/assets/3ce10820-ab5f-45de-885a-0d455b4bce0f" />
+
+ | ![Editor]<img width="424" height="314" alt="image" src="https://github.com/user-attachments/assets/da0c5ba1-3de2-473f-b72e-5b2bad442417" />
+ | ![Muse]![Uploading image.png…]()
+ |
 
 ## Tech stack
 
@@ -32,7 +37,7 @@ Most writing tools feel like office software. StoryForge is built to feel like a
 | Frontend | React, Vite, React Router, custom CSS (no UI framework) |
 | Backend | Django, Django REST Framework, SimpleJWT |
 | Database | SQLite (local), PostgreSQL on Neon (production) |
-| AI | Swappable provider: `mock`, Google Gemini, or Anthropic Claude |
+| AI | Swappable provider:  Google Gemini, or Anthropic Claude |
 | Hosting | Render (API and static site) |
 
 ## Architecture highlights
@@ -100,11 +105,9 @@ Open http://localhost:5173. With `AI_PROVIDER=mock` the Muse works without any A
 | `DATABASE_URL` | Postgres URL (omit locally to use SQLite) |
 | `CORS_ALLOWED_ORIGINS` | Frontend origin(s), no trailing slash |
 | `CSRF_TRUSTED_ORIGINS` | `https://` backend origin |
-| `AI_PROVIDER` | `mock`, `gemini`, or `claude` |
+| `AI_PROVIDER` |  `gemini` or `claude` |
 | `GEMINI_API_KEY`, `GEMINI_MODEL` | For the Gemini provider |
 | `ANTHROPIC_API_KEY`, `CLAUDE_MODEL` | For the Claude provider |
-
-**Frontend (`frontend/.env`)**
 
 | Variable | Purpose |
 |---|---|
