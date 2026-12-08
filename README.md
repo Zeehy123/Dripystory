@@ -1,15 +1,15 @@
-# ✒️ StoryForge
+# ✒️ DripyStory
 
 > A midnight writing room for storytellers, with an AI muse for when the page goes blank.
 
 **[🔗 Live demo](https://dripystory-y2zc.onrender.com/))** · *The first load may take up to a minute while the free server wakes up.*
 
-![StoryForge shelf]<img width="1285" height="605" alt="image" src="https://github.com/user-attachments/assets/729c6532-8b81-42f9-8d03-a451a2caab0b" />
+![DripyStory shelf]<img width="1285" height="605" alt="image" src="https://github.com/user-attachments/assets/729c6532-8b81-42f9-8d03-a451a2caab0b" />
 
 
 ## Why I built it
 
-Most writing tools feel like office software. StoryForge is built to feel like a place you *want* to write in: a dark, distraction-free desk, story covers that glow on your shelf, and an AI muse that offers ideas without ever writing the story for you.
+Most writing tools feel like office software. DripyStory is built to feel like a place you *want* to write in: a dark, distraction-free desk, story covers that glow on your shelf, and an AI muse that offers ideas without ever writing the story for you.
 
 ## Features
 
@@ -151,7 +151,7 @@ frontend/
 
 ## Author
 
-Built by **<your name>**. Feedback and ideas are welcome via issues.
+Built by **Zainab Yusuf**. Feedback and ideas are welcome via issues.
 
 ## License
 
